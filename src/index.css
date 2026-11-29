@@ -1,0 +1,254 @@
+@font-face {
+  font-family: "Kanit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/kanit-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kanit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/kanit-500-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kanit";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/kanit-700-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kanit";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/fonts/kanit-800-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kanit";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/assets/fonts/kanit-900-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/public-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Red Hat Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/red-hat-mono-latin.woff2") format("woff2");
+}
+
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-hero: #000000;
+  --bg-primary: #0c0c0c;
+  --bg-sheet: #0c0c0c;
+  --bg-surface: #111216;
+  --bg-nav: rgba(10, 10, 14, 0.78);
+  --text-primary: #f1f5f9;
+  --text-secondary: #a7b8cc;
+  --text-muted: #8593a8;
+  --text-backdrop: #7c899b;
+  --border-subtle: rgba(215, 226, 234, 0.14);
+  --border-strong: rgba(215, 226, 234, 0.28);
+  --accent-primary: #2563eb;
+  --accent-primary-text: #60a5fa;
+  --accent-surface: rgba(37, 99, 235, 0.14);
+  --accent-border: rgba(59, 130, 246, 0.38);
+  --status-ok: #10b981;
+  --inverted-bg: #ffffff;
+  --inverted-ink: #0c0c0c;
+  --inverted-secondary: #435166;
+  --inverted-border: rgba(12, 12, 12, 0.14);
+  --cta-solid-bg: #ffffff;
+  --cta-solid-ink: #0c0c0c;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-hero: #f4f6fa;
+  --bg-primary: #f4f6fa;
+  --bg-sheet: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.88);
+  --text-primary: #0b0f19;
+  --text-secondary: #435166;
+  --text-muted: #526074;
+  --text-backdrop: #78849a;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --accent-primary: #1d4ed8;
+  --accent-primary-text: #1d4ed8;
+  --accent-surface: rgba(29, 78, 216, 0.08);
+  --accent-border: rgba(29, 78, 216, 0.3);
+  --status-ok: #047857;
+  --inverted-bg: #0c0c0c;
+  --inverted-ink: #f1f5f9;
+  --inverted-secondary: #a7b8cc;
+  --inverted-border: rgba(215, 226, 234, 0.16);
+  --cta-solid-bg: #0c0c0c;
+  --cta-solid-ink: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    caret-color: var(--accent-primary);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    text-underline-offset: 0.24em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.font-display-kanit {
+  font-family: "Kanit", "Public Sans", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.backdrop-heading {
+  font-family: "Kanit", "Public Sans", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.86;
+  color: var(--text-backdrop);
+  user-select: none;
+}
+
+/* Isometric 3D extruded channel slab matching reference.webm 00:46–00:52 */
+.iso-slab {
+  position: relative;
+  transform-style: preserve-3d;
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  transform: perspective(780px) rotateX(40deg) rotateZ(-26deg);
+  box-shadow:
+    -3px 4px 0 rgba(255, 255, 255, 0.14),
+    -6px 8px 0 rgba(255, 255, 255, 0.1),
+    -9px 12px 0 rgba(255, 255, 255, 0.06),
+    -14px 20px 28px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] .iso-slab {
+  box-shadow:
+    -3px 4px 0 rgba(15, 23, 42, 0.16),
+    -6px 8px 0 rgba(15, 23, 42, 0.11),
+    -9px 12px 0 rgba(15, 23, 42, 0.07),
+    -14px 20px 24px rgba(15, 23, 42, 0.14);
+}
+
+.iso-slab:hover,
+.iso-slab:focus-visible {
+  transform: perspective(780px) rotateX(34deg) rotateZ(-22deg) translateY(-10px);
+  background-color: var(--slab-hover-bg, var(--accent-primary));
+  border-color: var(--slab-hover-bg, var(--accent-primary));
+  color: var(--slab-hover-ink, #ffffff);
+  box-shadow:
+    -4px 6px 0 rgba(0, 0, 0, 0.3),
+    -8px 12px 0 rgba(0, 0, 0, 0.24),
+    -12px 18px 0 rgba(0, 0, 0, 0.18),
+    -20px 28px 36px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 640px) {
+  .iso-slab {
+    transform: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  }
+  .iso-slab:hover,
+  .iso-slab:focus-visible {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-slab,
+  .iso-slab:hover,
+  .iso-slab:focus-visible {
+    transition: background-color 150ms ease, border-color 150ms ease;
+    transform: none;
+  }
+}

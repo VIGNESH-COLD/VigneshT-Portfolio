@@ -1,0 +1,324 @@
+import { useCallback, useEffect, useState } from 'react';
+import { ExternalLink } from 'lucide-react';
+import { PROBLEM_SOLVING, PROFILE } from '../data/portfolio';
+
+interface DayCell {
+  dateKey: string;
+  label: string;
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4;
+}
+
+interface MonthBlock {
+  key: string;
+  label: string;
+  weeks: (DayCell | null)[][];
+}
+
+interface LeetCodeHeatmapState {
+  username: string;
+  totalSolved: number;
+  maxStreak: number;
+  activeDays: number;
+  yearSubmissions: number;
+  months: MonthBlock[];
+}
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function toUtcDayKey(ms: number): string {
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+function getLevel(count: number): 0 | 1 | 2 | 3 | 4 {
+  if (count <= 0) return 0;
+  if (count === 1) return 1;
+  if (count <= 3) return 2;
+  if (count <= 6) return 3;
+  return 4;
+}
+
+function computeCalendarMetrics(calendar?: Record<string, number>) {
+  if (!calendar) {
+    return { activeDays: 0, yearSubmissions: 0, maxStreak: 0 };
+  }
+
+  const dayCounts = new Map<number, number>();
+  let yearSubmissions = 0;
+
+  for (const [ts, rawCount] of Object.entries(calendar)) {
+    const count = Number(rawCount);
+    if (count > 0) {
+      const dayIdx = Math.floor(Number(ts) / 86400);
+      dayCounts.set(dayIdx, (dayCounts.get(dayIdx) ?? 0) + count);
+      yearSubmissions += count;
+    }
+  }
+
+  const sortedDays = [...dayCounts.keys()].sort((a, b) => a - b);
+  let best = sortedDays.length > 0 ? 1 : 0;
+  let run = 1;
+  for (let i = 1; i < sortedDays.length; i++) {
+    if (sortedDays[i] === sortedDays[i - 1] + 1) {
+      run += 1;
+      if (run > best) best = run;
+    } else {
+      run = 1;
+    }
+  }
+
+  return {
+    activeDays: sortedDays.length,
+    yearSubmissions,
+    maxStreak: best,
+  };
+}
+
+function buildLeetCodeYearMonths(calendar?: Record<string, number>): MonthBlock[] {
+  const byDateKey = new Map<string, number>();
+  if (calendar) {
+    for (const [ts, rawCount] of Object.entries(calendar)) {
+      const key = toUtcDayKey(Number(ts) * 1000);
+      byDateKey.set(key, (byDateKey.get(key) ?? 0) + Number(rawCount));
+    }
+  }
+
+  const now = new Date();
+  const endYear = now.getUTCFullYear();
+  const endMonth = now.getUTCMonth();
+  const todayUtcMs = Date.UTC(endYear, endMonth, now.getUTCDate());
+
+  const months: MonthBlock[] = [];
+  for (let offset = 11; offset >= 0; offset--) {
+    const d = new Date(Date.UTC(endYear, endMonth - offset, 1));
+    const year = d.getUTCFullYear();
+    const month = d.getUTCMonth();
+    const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+
+    const weeks: (DayCell | null)[][] = [];
+    let currentWeek: (DayCell | null)[] = Array(7).fill(null);
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const cellMs = Date.UTC(year, month, day);
+      if (cellMs > todayUtcMs) break;
+
+      const cellDate = new Date(cellMs);
+      const weekday = cellDate.getUTCDay();
+      const dateKey = toUtcDayKey(cellMs);
+      const count = byDateKey.get(dateKey) ?? 0;
+
+      currentWeek[weekday] = {
+        dateKey,
+        label: `${MONTH_NAMES[month]} ${day}, ${year}`,
+        count,
+        level: getLevel(count),
+      };
+
+      if (weekday === 6 || day === daysInMonth || cellMs === todayUtcMs) {
+        weeks.push(currentWeek);
+        currentWeek = Array(7).fill(null);
+      }
+    }
+
+    if (weeks.length > 0) {
+      months.push({
+        key: `${year}-${month}`,
+        label: MONTH_NAMES[month],
+        weeks,
+      });
+    }
+  }
+
+  return months;
+}
+
+const VERIFIED_BASELINE: LeetCodeHeatmapState = {
+  username: PROFILE.leetcodeUsername || 'VIGNESH_T_07',
+  totalSolved: 422,
+  maxStreak: 171,
+  activeDays: 268,
+  yearSubmissions: 957,
+  months: buildLeetCodeYearMonths(),
+};
+
+async function fetchLiveLeetCodeHeatmap(handle: string): Promise<LeetCodeHeatmapState> {
+  const clean = handle.trim();
+  const res = await fetch(
+    `https://leetcode-api-faisalshohag.vercel.app/${encodeURIComponent(clean)}`,
+    { cache: 'no-store' }
+  );
+  if (!res.ok) throw new Error('Failed to fetch LeetCode calendar');
+
+  const data = await res.json();
+  if (!data || typeof data.totalSolved !== 'number') {
+    throw new Error('Invalid LeetCode payload');
+  }
+
+  const calMetrics = computeCalendarMetrics(data.submissionCalendar);
+  return {
+    username: clean,
+    totalSolved: Number(data.totalSolved),
+    maxStreak: calMetrics.maxStreak || 171,
+    activeDays: calMetrics.activeDays || 268,
+    yearSubmissions: calMetrics.yearSubmissions || 957,
+    months: buildLeetCodeYearMonths(data.submissionCalendar),
+  };
+}
+
+export function LeetCodeDashboard() {
+  const handle = PROFILE.leetcodeUsername || 'VIGNESH_T_07';
+  const [live, setLive] = useState<LeetCodeHeatmapState>(VERIFIED_BASELINE);
+
+  const syncHeatmap = useCallback(async () => {
+    try {
+      const next = await fetchLiveLeetCodeHeatmap(handle);
+      setLive(next);
+    } catch {
+      // Keep verified baseline on transient network error
+    }
+  }, [handle]);
+
+  useEffect(() => {
+    void syncHeatmap();
+
+    const onFocusOrVisible = () => {
+      if (document.visibilityState === 'visible') {
+        void syncHeatmap();
+      }
+    };
+    window.addEventListener('focus', onFocusOrVisible);
+    document.addEventListener('visibilitychange', onFocusOrVisible);
+
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void syncHeatmap();
+      }
+    }, 60_000);
+
+    return () => {
+      window.removeEventListener('focus', onFocusOrVisible);
+      document.removeEventListener('visibilitychange', onFocusOrVisible);
+      window.clearInterval(interval);
+    };
+  }, [syncHeatmap]);
+
+  return (
+    <div
+      id="problem-solving"
+      className="scroll-mt-24 rounded-[26px] border p-6 sm:p-8"
+      style={{
+        backgroundColor: 'var(--bg-surface)',
+        borderColor: 'var(--border-subtle)',
+      }}
+    >
+      {/* Minimal Header: Problem Solving · LeetCode · Live Sync */}
+      <div
+        className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b pb-4"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full"
+            style={{ backgroundColor: 'var(--status-ok)' }}
+          />
+          <h3
+            className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em]"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            PROBLEM SOLVING · LEETCODE
+          </h3>
+          <a
+            href={`https://leetcode.com/u/${encodeURIComponent(live.username)}/`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-mono-tech text-xs hover:underline"
+            style={{ color: 'var(--accent-primary-text)' }}
+          >
+            @{live.username}
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 font-mono-tech text-xs">
+          <span style={{ color: 'var(--text-secondary)' }}>
+            Solved: <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>{live.totalSolved}</strong>
+          </span>
+          <span style={{ color: 'var(--text-secondary)' }}>
+            SkillRack: <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>1000+</strong>
+          </span>
+        </div>
+      </div>
+
+      {/* Heatmap Summary Line */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
+        <div className="flex flex-wrap items-center gap-5">
+          <span style={{ color: 'var(--text-primary)' }}>
+            <strong className="tabular-nums">{live.yearSubmissions}</strong>{' '}
+            <span style={{ color: 'var(--text-muted)' }}>submissions in the past year</span>
+          </span>
+          <span className="tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+            Total active days: <strong style={{ color: 'var(--text-primary)' }}>{live.activeDays}</strong>
+          </span>
+          <span className="tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+            All-time max streak: <strong style={{ color: 'var(--text-primary)' }}>{live.maxStreak}</strong>
+          </span>
+        </div>
+
+        <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+          {PROBLEM_SOLVING.activities}
+        </span>
+      </div>
+
+      {/* Full-Width 12-Month Calendar Heatmap */}
+      <div className="overflow-x-auto pb-1">
+        <div
+          className="flex min-w-max items-start justify-between gap-2.5 sm:gap-3"
+          role="img"
+          aria-label="12-month LeetCode submission calendar heatmap"
+        >
+          {live.months.map((month) => (
+            <div key={month.key} className="flex flex-col items-center gap-2">
+              <div className="flex gap-[3px]">
+                {month.weeks.map((week, wIdx) => (
+                  <div key={wIdx} className="flex flex-col gap-[3px]">
+                    {week.map((cell, dIdx) => {
+                      if (!cell) {
+                        return <span key={dIdx} className="h-[11px] w-[11px]" />;
+                      }
+                      const bg =
+                        cell.level === 0
+                          ? 'rgba(148, 163, 184, 0.2)'
+                          : cell.level === 1
+                          ? '#0e6027'
+                          : cell.level === 2
+                          ? '#19873c'
+                          : cell.level === 3
+                          ? '#1fd05a'
+                          : '#39ef78';
+
+                      return (
+                        <span
+                          key={cell.dateKey}
+                          title={`${cell.label}: ${cell.count} submission${cell.count === 1 ? '' : 's'}`}
+                          className="h-[11px] w-[11px] rounded-[2.5px]"
+                          style={{ backgroundColor: bg }}
+                        />
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+              <span
+                className="font-mono-tech text-[11px]"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                {month.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
