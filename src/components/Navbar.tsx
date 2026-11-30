@@ -20,6 +20,7 @@ const COMPACT_NAV = [
 
 export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -57,12 +58,16 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
           {PROFILE.brand}
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div
+          className="hidden items-center gap-1 md:flex"
+          onMouseLeave={() => setHoveredId(null)}
+        >
           {COMPACT_NAV.map((item) => {
             const isActive =
               activeSection === item.id ||
               (item.id === 'about' && activeSection === 'skills') ||
               (item.id === 'experience' && activeSection === 'education');
+            const isHovered = hoveredId === item.id;
             return (
               <a
                 key={item.id}
@@ -71,11 +76,25 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
+                onMouseEnter={() => setHoveredId(item.id)}
+                onFocus={() => setHoveredId(item.id)}
+                onBlur={() => setHoveredId(null)}
                 className="relative rounded-full px-3 py-1.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] transition-colors"
                 style={{
-                  color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  color: isActive || isHovered ? 'var(--text-primary)' : 'var(--text-secondary)',
                 }}
               >
+                {isHovered && !isActive && (
+                  <motion.span
+                    layoutId="nav-hover-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full border"
+                    style={{
+                      backgroundColor: 'color-mix(in srgb, var(--text-primary) 7%, transparent)',
+                      borderColor: 'var(--border-subtle)',
+                    }}
+                  />
+                )}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"

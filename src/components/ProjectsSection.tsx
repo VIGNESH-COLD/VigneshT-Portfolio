@@ -64,14 +64,8 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
                     {project.index}
                   </span>
                   <div>
-                    <p
-                      className="font-mono-tech text-[11px] uppercase tracking-[0.16em]"
-                      style={{ color: 'var(--accent-primary-text)' }}
-                    >
-                      {project.impact ?? project.category}
-                    </p>
                     <h3
-                      className="mt-0.5 font-display-kanit text-xl font-bold uppercase tracking-tight sm:text-2xl lg:text-3xl"
+                      className="font-display-kanit text-xl font-bold uppercase tracking-tight sm:text-2xl lg:text-3xl"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       {project.title}

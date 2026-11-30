@@ -182,7 +182,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'suvai-organics',
     category: 'FULL-STACK · E-COMMERCE',
     title: 'Suvai Organics – E-Commerce Web Application',
-    subtitle: 'Flask + SQLite Storefront',
+    subtitle: 'Flask + SQLite',
     description:
       'An e-commerce application for organic products with product management and a responsive shopping interface.',
     techStack: ['HTML', 'Tailwind CSS', 'JavaScript', 'Flask', 'SQLite'],
