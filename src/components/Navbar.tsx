@@ -39,7 +39,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
       {/* Centered Capsule matching shubhamrdg.me */}
       <nav
         aria-label="Primary Navigation"
-        className="pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-4 rounded-full border py-1.5 pr-1.5 pl-5 backdrop-blur-xl transition-colors sm:gap-8 sm:pl-6"
+        className="pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-3 rounded-full border py-1.5 pr-1.5 pl-4 backdrop-blur-md transition-colors sm:gap-5 md:gap-8 md:pl-6"
         style={{
           backgroundColor: 'var(--bg-nav)',
           borderColor: 'var(--border-subtle)',
@@ -51,7 +51,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="font-display-kanit text-sm font-black uppercase tracking-[0.06em] sm:text-base"
+          className="font-display-kanit text-xs font-extrabold tracking-[0.12em] md:hidden"
           style={{ color: 'var(--text-primary)' }}
         >
           {PROFILE.brand}
@@ -97,11 +97,20 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors"
-            style={{ color: 'var(--text-secondary)' }}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border transition-opacity hover:opacity-85"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
+            }}
           >
-            {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            {theme === 'dark' ? (
+              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
           </button>
 
           <a

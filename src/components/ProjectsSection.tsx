@@ -36,13 +36,12 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
           {PROJECTS.map((project, idx) => (
             <article
               key={project.id}
-              className="lg:sticky overflow-hidden rounded-[28px] border p-5 sm:rounded-[34px] sm:p-7"
+              className="project-sticky-card lg:sticky overflow-hidden rounded-[28px] border p-5 sm:rounded-[34px] sm:p-7"
               style={{
                 top: `${5 + idx * 2.25}rem`,
                 zIndex: 10 + idx,
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
-                boxShadow: '0 -12px 40px rgba(0, 0, 0, 0.5)',
               }}
             >
               {/* Minimal Card Header */}
@@ -107,7 +106,7 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
               <button
                 type="button"
                 onClick={() => setSelectedProject(project)}
-                className="group relative block w-full overflow-hidden rounded-2xl border text-left focus-visible:outline-2"
+                className="group relative block w-full overflow-hidden rounded-2xl border text-left transition-colors focus-visible:outline-2"
                 style={{
                   borderColor: 'var(--border-subtle)',
                   backgroundColor: '#0B0E15',
@@ -117,8 +116,9 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
                 <img
                   src={project.image}
                   alt={project.imageAlt}
-                  loading="lazy"
-                  className="aspect-[16/9] max-h-[520px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                  loading="eager"
+                  decoding="async"
+                  className="aspect-[16/9] max-h-[min(56dvh,520px)] w-full object-cover"
                 />
               </button>
 

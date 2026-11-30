@@ -40,7 +40,7 @@ export function SkillsSection() {
               className="font-display-kanit text-3xl font-black uppercase tracking-[0.04em] sm:text-5xl"
               style={{ color: 'var(--text-primary)' }}
             >
-              TECHNICAL ARSENAL
+              TECH STACK
             </h2>
           </div>
 

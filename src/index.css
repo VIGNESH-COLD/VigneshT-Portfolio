@@ -1,9 +1,25 @@
 @font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Kanit";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url("/assets/fonts/kanit-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
 }
 
 @font-face {
@@ -15,6 +31,14 @@
 }
 
 @font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Kanit";
   font-style: normal;
   font-weight: 700;
@@ -23,11 +47,27 @@
 }
 
 @font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Kanit";
   font-style: normal;
   font-weight: 800;
   font-display: swap;
   src: url("/assets/fonts/kanit-800-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
 }
 
 @font-face {
@@ -81,6 +121,15 @@
   --inverted-border: rgba(12, 12, 12, 0.14);
   --cta-solid-bg: #ffffff;
   --cta-solid-ink: #0c0c0c;
+  --hero-bg: var(--bg-primary);
+  --hero-ink: var(--text-primary);
+  --hero-muted: var(--text-secondary);
+  --hero-accent: var(--accent-primary);
+  --hero-btn-border: var(--border-strong);
+  --hero-btn-hover: rgba(255, 255, 255, 0.06);
+  --hero-card-bg: var(--bg-surface);
+  --hero-card-border: var(--border-subtle);
+  --hero-card-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.8);
 }
 
 [data-theme="light"] {
@@ -107,6 +156,15 @@
   --inverted-border: rgba(215, 226, 234, 0.16);
   --cta-solid-bg: #0c0c0c;
   --cta-solid-ink: #ffffff;
+  --hero-bg: var(--bg-primary);
+  --hero-ink: var(--text-primary);
+  --hero-muted: var(--text-secondary);
+  --hero-accent: var(--accent-primary);
+  --hero-btn-border: var(--border-strong);
+  --hero-btn-hover: rgba(15, 23, 42, 0.05);
+  --hero-card-bg: var(--bg-surface);
+  --hero-card-border: var(--border-subtle);
+  --hero-card-shadow: 0 24px 50px -28px rgba(15, 23, 42, 0.25);
 }
 
 @layer base {
@@ -171,6 +229,44 @@
 
 .font-display-kanit {
   font-family: "Kanit", "Public Sans", sans-serif;
+}
+
+.font-hero-display {
+  font-family: "Bricolage Grotesque", "Kanit", "Public Sans", sans-serif;
+}
+
+.font-hero-body {
+  font-family: "IBM Plex Sans", "Public Sans", system-ui, -apple-system, sans-serif;
+}
+
+.hero-arch-stage {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 560 / 710;
+}
+
+@media (min-width: 640px) {
+  .hero-arch-stage {
+    max-width: 440px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-arch-stage {
+    width: min(100%, calc(78.89dvh * 0.7887));
+    max-width: 560px;
+  }
+}
+
+.project-sticky-card {
+  contain: layout paint;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .project-sticky-card {
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
 }
 
 .font-mono-tech {

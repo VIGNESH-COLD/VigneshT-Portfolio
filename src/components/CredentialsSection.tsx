@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, Eye, ShieldCheck, X } from 'lucide-react';
+import { Award, Eye, X } from 'lucide-react';
 import { CERTIFICATIONS, CertificationItem, PROFILE } from '../data/portfolio';
 import { useDialogFocus } from '../utils/uiHelpers';
 
@@ -36,9 +36,6 @@ export function CredentialsSection() {
             className="mt-4 h-px w-24"
             style={{ backgroundColor: 'var(--border-strong)' }}
           />
-          <p className="mt-4 text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-            Verified academic and technical credentials.
-          </p>
         </div>
 
         {/* 3 Certificate Plates with Hover VIEW Overlay matching video 00:38–00:41 */}
@@ -119,31 +116,6 @@ export function CredentialsSection() {
                   </p>
                 </div>
 
-                <div
-                  className="mt-4 flex items-center justify-between border-t pt-3 font-mono-tech text-[11px]"
-                  style={{ borderColor: 'var(--border-subtle)' }}
-                >
-                  <span
-                    className="inline-flex items-center gap-1.5"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    <ShieldCheck className="h-3.5 w-3.5" style={{ color: 'var(--status-ok)' }} />
-                    Verified Record
-                  </span>
-
-                  {cert.distinction && (
-                    <span
-                      className="rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]"
-                      style={{
-                        backgroundColor: 'var(--accent-surface)',
-                        borderColor: 'var(--accent-border)',
-                        color: 'var(--accent-primary-text)',
-                      }}
-                    >
-                      {cert.distinction}
-                    </span>
-                  )}
-                </div>
               </div>
             </button>
           ))}

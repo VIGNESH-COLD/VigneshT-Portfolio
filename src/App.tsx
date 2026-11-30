@@ -19,25 +19,32 @@ export function App() {
     return saved === 'light' ? 'light' : 'dark';
   });
   const [activeSection, setActiveSection] = useState<string>('home');
-  const [prefilledSubject, setPrefilledSubject] = useState<string>('');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     window.localStorage.setItem('vignesh-portfolio-theme', theme);
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#f4f6fa');
+    }
   }, [theme]);
 
   useEffect(() => {
-    const ids = NAV_ITEMS.map((item) => item.id);
+    const sections = NAV_ITEMS.flatMap((item) => {
+      const el = document.getElementById(item.id);
+      return el ? [{ id: item.id, el }] : [];
+    });
+
+    if (sections.length === 0) return;
+
     let rafId = 0;
 
     const updateActive = () => {
       rafId = 0;
       const triggerY = window.innerHeight * 0.38;
-      let current: string = ids[0];
+      let current = sections[0].id;
 
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
+      for (const { id, el } of sections) {
         if (el.getBoundingClientRect().top <= triggerY) {
           current = id;
         }
@@ -64,8 +71,7 @@ export function App() {
     };
   }, []);
 
-  const handleRequestWalkthrough = (projectTitle: string) => {
-    setPrefilledSubject(`Walkthrough Request: ${projectTitle}`);
+  const handleRequestWalkthrough = () => {
     scrollToSection('contact');
   };
 
@@ -78,13 +84,13 @@ export function App() {
           onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         />
         <main>
-          <HeroSection theme={theme} />
+          <HeroSection />
           <AboutSection />
           <SkillsSection />
           <ExperienceEducationSection />
           <ProjectsSection onRequestWalkthrough={handleRequestWalkthrough} />
           <CredentialsSection />
-          <ContactSection prefilledSubject={prefilledSubject} />
+          <ContactSection />
         </main>
         <Footer />
       </div>

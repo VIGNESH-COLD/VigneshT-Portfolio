@@ -16,7 +16,6 @@ export function Footer() {
         </p>
 
         <div className="flex flex-wrap items-center gap-5" style={{ color: 'var(--text-muted)' }}>
-          <span>BUILT IN CHENNAI</span>
           <a
             href={PROFILE.resumeUrl}
             download={PROFILE.resumeFilename}

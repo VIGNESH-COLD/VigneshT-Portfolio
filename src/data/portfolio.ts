@@ -52,7 +52,7 @@ export const PROFILE = {
     'I am a Computer Science and Engineering student at Rajalakshmi Institute of Technology with a strong interest in Artificial Intelligence, Agentic AI systems, and software engineering. I integrate Large Language Models and full-stack engineering to solve practical business and educational challenges.',
   aboutLocation: 'Chennai, India',
   aboutStanding: 'B.E. CSE (2024–2028)',
-  heroCutoutSrc: '/assets/plates/portrait-cutout.png',
+  heroCutoutSrc: '/assets/plates/hero-portrait.png',
   portraitSrc: '/assets/plates/portrait-photo.png',
   portraitAlt: 'Portrait photograph of Vignesh T, Computer Science Engineering student',
   resumeUrl: '/vignesh-t-resume.pdf',
@@ -191,7 +191,7 @@ export const PROJECTS: ProjectItem[] = [
       'Responsive storefront layout styled with Tailwind CSS',
       'Interactive shopping cart and item quantity controls in JavaScript',
     ],
-    image: '/assets/projects/suvai-organics.png',
+    image: '/assets/projects/suvai-organics.jpg',
     imageAlt:
       'Suvai Organics storefront preview displaying organic product grid and shopping bag summary',
     linkNote: 'Source code & live demo not publicly hosted — walkthrough available upon request',

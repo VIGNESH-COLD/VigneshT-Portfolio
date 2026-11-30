@@ -1,7 +1,33 @@
+import { Fragment, useRef } from 'react';
+import { motion, MotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { PROFILE } from '../data/portfolio';
 import { scrollToSection } from '../utils/uiHelpers';
 
+interface HighlightWordProps {
+  word: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+}
+
+function HighlightWord({ word, progress, range }: HighlightWordProps) {
+  const opacity = useTransform(progress, range, [0.2, 1]);
+  return (
+    <motion.span style={{ opacity }} className="inline-block">
+      {word}
+    </motion.span>
+  );
+}
+
 export function AboutSection() {
+  const paragraphRef = useRef<HTMLParagraphElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: paragraphRef,
+    offset: ['start 0.88', 'end 0.6'],
+  });
+
+  const words = PROFILE.aboutSummary.split(' ');
+
   return (
     <section
       id="about"
@@ -9,39 +35,16 @@ export function AboutSection() {
       style={{ backgroundColor: 'var(--bg-primary)' }}
     >
       <div className="mx-auto max-w-6xl">
-        {/* Video-matched Oversized ABOUT ME flanked by crescent & wireframe cube (00:17) */}
-        <div className="mb-14 flex items-center justify-between gap-4">
-          <div
-            aria-hidden="true"
-            className="hidden h-14 w-14 shrink-0 items-center justify-center md:flex"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            <svg viewBox="0 0 24 24" className="h-11 w-11 fill-current">
-              <path d="M14.5 3a9 9 0 1 0 6.5 15.2A7.2 7.2 0 0 1 11.8 4.2c.8-.5 1.8-.9 2.7-1.2Z" />
-            </svg>
-          </div>
-
+        <div className="mb-14">
           <h2 className="backdrop-heading mx-auto text-center text-[4rem] leading-[0.84] sm:text-[7rem] md:text-[9.25rem]">
             ABOUT ME
           </h2>
-
-          <div
-            aria-hidden="true"
-            className="hidden h-14 w-14 shrink-0 items-center justify-center md:flex"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            <svg viewBox="0 0 24 24" className="h-11 w-11 fill-none stroke-current" strokeWidth="1.6">
-              <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7" />
-              <polyline points="3.5 7 12 12 20.5 7" />
-              <line x1="12" y1="22" x2="12" y2="12" />
-            </svg>
-          </div>
         </div>
 
         {/* Clean Reference-Matched Spread: Dark Identity Card Left + Editorial Bio & White CTA Right */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div
-            className="rounded-[28px] border p-7 sm:p-8 lg:col-span-4"
+            className="min-h-[32rem] rounded-[28px] border p-7 sm:p-8 lg:col-span-4"
             style={{
               backgroundColor: 'var(--bg-hero)',
               borderColor: 'var(--border-subtle)',
@@ -104,21 +107,27 @@ export function AboutSection() {
 
           <div className="flex flex-col items-start gap-8 lg:col-span-8">
             <p
+              ref={paragraphRef}
               className="text-xl font-medium leading-relaxed sm:text-2xl lg:text-[1.7rem] lg:leading-[1.45]"
               style={{ color: 'var(--text-primary)' }}
             >
-              {PROFILE.aboutSummary}
+              {prefersReducedMotion
+                ? PROFILE.aboutSummary
+                : words.map((word, index) => {
+                    const start = (index / words.length) * 0.88;
+                    const end = Math.min(1, start + 0.12);
+                    return (
+                      <Fragment key={`${index}-${word}`}>
+                        <HighlightWord
+                          word={word}
+                          progress={scrollYProgress}
+                          range={[start, end]}
+                        />
+                        {index < words.length - 1 ? ' ' : ''}
+                      </Fragment>
+                    );
+                  })}
             </p>
-            <p
-              className="max-w-[66ch] text-base leading-relaxed"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              During my AI Research Internship at the Centre for Artificial Intelligence,
-              Rajalakshmi Institute of Technology, I worked on ScruCheck-AI using Hybrid RAG and
-              multi-LLM orchestration—reducing faculty review time by 96% and filing copyright
-              Diary No. SW-30722/2025-CO.
-            </p>
-
             <a
               href="#contact"
               onClick={(e) => {

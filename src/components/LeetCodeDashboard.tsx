@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { PROBLEM_SOLVING, PROFILE } from '../data/portfolio';
+import { PROFILE } from '../data/portfolio';
 
 interface DayCell {
   dateKey: string;
@@ -244,9 +244,6 @@ export function LeetCodeDashboard() {
           <span style={{ color: 'var(--text-secondary)' }}>
             Solved: <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>{live.totalSolved}</strong>
           </span>
-          <span style={{ color: 'var(--text-secondary)' }}>
-            SkillRack: <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>1000+</strong>
-          </span>
         </div>
       </div>
 
@@ -265,9 +262,6 @@ export function LeetCodeDashboard() {
           </span>
         </div>
 
-        <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-          {PROBLEM_SOLVING.activities}
-        </span>
       </div>
 
       {/* Full-Width 12-Month Calendar Heatmap */}
