@@ -22,7 +22,13 @@ export function CredentialsSection() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Video-matched Centered Certifications Header (00:37) */}
-        <div className="mb-14 flex flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-14 flex flex-col items-center text-center"
+        >
           <div className="relative inline-block">
             <h2
               className="font-display-kanit text-[2.5rem] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[4.5rem] md:text-[5.5rem]"
@@ -31,19 +37,28 @@ export function CredentialsSection() {
               CERTIFICATIONS
             </h2>
           </div>
-          <div
+          <motion.div
             aria-hidden="true"
-            className="mt-4 h-px w-24"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 h-px w-24 origin-center"
             style={{ backgroundColor: 'var(--border-strong)' }}
           />
-        </div>
+        </motion.div>
 
         {/* 3 Certificate Plates with Hover VIEW Overlay matching video 00:38–00:41 */}
         <div className="grid gap-6 md:grid-cols-3">
-          {CERTIFICATIONS.map((cert) => (
-            <button
+          {CERTIFICATIONS.map((cert, idx) => (
+            <motion.button
               key={cert.title}
               type="button"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.46, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -5 }}
               onClick={() => setActiveCert(cert)}
               className="group flex flex-col rounded-[22px] border p-4 text-left transition-colors focus-visible:outline-2"
               style={{
@@ -131,7 +146,7 @@ export function CredentialsSection() {
                 </div>
 
               </div>
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>

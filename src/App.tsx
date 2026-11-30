@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -93,6 +94,30 @@ export function App() {
           <ContactSection />
         </main>
         <Footer />
+
+        {/* Floating scrollable Back-to-Top button */}
+        <AnimatePresence>
+          {activeSection !== 'home' && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: 14, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.9 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={() => scrollToSection('home')}
+              aria-label="Scroll back to top"
+              title="Back to top"
+              className="fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:bottom-7 sm:right-7"
+              style={{
+                backgroundColor: 'var(--bg-nav)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

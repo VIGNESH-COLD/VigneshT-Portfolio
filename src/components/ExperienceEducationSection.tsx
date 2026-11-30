@@ -34,13 +34,25 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
         }}
       />
 
-      <div className="md:col-span-3">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="md:col-span-3"
+      >
         <span className="font-display-kanit text-6xl font-black leading-none tabular-nums sm:text-7xl">
           {entry.index}
         </span>
-      </div>
+      </motion.div>
 
-      <div className="space-y-2.5 md:col-span-9">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+        className="space-y-2.5 md:col-span-9"
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-display-kanit text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
             {entry.title}
@@ -61,7 +73,7 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
         >
           {entry.description}
         </p>
-      </div>
+      </motion.div>
     </article>
   );
 }
@@ -78,11 +90,17 @@ export function ExperienceEducationSection() {
     >
       <div className="mx-auto max-w-5xl">
         {/* Centered Monumental Heading matching reference.webm 00:25 */}
-        <div className="mb-14 text-center sm:mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-14 text-center sm:mb-16"
+        >
           <h2 className="font-display-kanit text-[2.75rem] font-black uppercase leading-[0.88] tracking-[-0.025em] sm:text-[5rem] lg:text-[6.25rem]">
             EXPERIENCE &amp; EDUCATION
           </h2>
-        </div>
+        </motion.div>
 
         {/* Clean 2-column numbered rows with scroll-generated gold lines */}
         <div>

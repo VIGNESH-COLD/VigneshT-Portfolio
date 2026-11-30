@@ -1,4 +1,5 @@
 import { CSSProperties } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
@@ -56,15 +57,21 @@ export function ContactSection() {
       }}
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14 flex flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-14 flex flex-col items-center text-center"
+        >
           <h2 className="backdrop-heading text-[3.5rem] leading-[0.84] sm:text-[6rem] md:text-[8.5rem]">
             GET IN TOUCH
           </h2>
-        </div>
+        </motion.div>
 
         <div className="mx-auto max-w-3xl">
           <div className="grid grid-cols-1 gap-8 py-6 sm:grid-cols-2 sm:gap-10">
-            {CONTACT_CHANNELS.map((ch) => {
+            {CONTACT_CHANNELS.map((ch, idx) => {
               const Icon = ch.icon;
               const slabStyle = {
                 '--slab-hover-bg': ch.hoverBg,
@@ -72,24 +79,31 @@ export function ContactSection() {
               } as CSSProperties;
 
               return (
-                <a
+                <motion.div
                   key={ch.id}
-                  href={ch.href}
-                  target={ch.external ? '_blank' : undefined}
-                  rel={ch.external ? 'noreferrer' : undefined}
-                  title={ch.value}
-                  aria-label={`${ch.label}: ${ch.value}`}
-                  className="iso-slab group flex items-center justify-between gap-4 rounded-[18px] border px-6 py-7"
-                  style={slabStyle}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="flex items-center gap-3.5">
-                    <Icon className="h-5 w-5 shrink-0" />
-                    <span className="font-display-kanit text-lg font-extrabold uppercase tracking-[0.06em]">
-                      {ch.label}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 opacity-80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100" />
-                </a>
+                  <a
+                    href={ch.href}
+                    target={ch.external ? '_blank' : undefined}
+                    rel={ch.external ? 'noreferrer' : undefined}
+                    title={ch.value}
+                    aria-label={`${ch.label}: ${ch.value}`}
+                    className="iso-slab group flex items-center justify-between gap-4 rounded-[18px] border px-6 py-5"
+                    style={slabStyle}
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <Icon className="h-5 w-5 shrink-0" />
+                      <span className="font-display-kanit text-lg font-extrabold uppercase tracking-[0.06em]">
+                        {ch.label}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 opacity-80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                  </a>
+                </motion.div>
               );
             })}
           </div>

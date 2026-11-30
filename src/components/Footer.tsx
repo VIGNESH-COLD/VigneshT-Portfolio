@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { scrollToSection } from '../utils/uiHelpers';
 
 export function Footer() {
   return (
@@ -44,6 +45,10 @@ export function Footer() {
           </a>
           <a
             href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('home');
+            }}
             className="inline-flex items-center gap-1 transition-colors hover:underline"
             style={{ color: 'var(--text-primary)' }}
           >

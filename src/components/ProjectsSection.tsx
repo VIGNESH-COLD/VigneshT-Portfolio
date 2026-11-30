@@ -25,17 +25,27 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
       }}
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14 flex flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-14 flex flex-col items-center text-center"
+        >
           <h2 className="backdrop-heading text-[3.75rem] leading-[0.84] sm:text-[6.5rem] md:text-[8.75rem]">
             PROJECTS
           </h2>
-        </div>
+        </motion.div>
 
         {/* Minimal Sticky Stacking Cards */}
         <div className="relative space-y-8 pb-8 lg:space-y-12">
           {PROJECTS.map((project, idx) => (
-            <article
+            <motion.article
               key={project.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
               className="project-sticky-card lg:sticky overflow-hidden rounded-[28px] border p-5 sm:rounded-[34px] sm:p-7"
               style={{
                 top: `${5 + idx * 2.25}rem`,
@@ -147,7 +157,7 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
                   ))}
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

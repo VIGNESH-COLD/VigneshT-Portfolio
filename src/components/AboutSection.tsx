@@ -19,31 +19,51 @@ function HighlightWord({ word, progress, range }: HighlightWordProps) {
 }
 
 export function AboutSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const paragraphRef = useRef<HTMLParagraphElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: paragraphRef,
     offset: ['start 0.88', 'end 0.6'],
   });
+  const { scrollYProgress: sectionProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const badgeRotate = useTransform(sectionProgress, [0, 0.5, 1], [-2.2, 0.6, -1.2]);
+  const badgeY = useTransform(sectionProgress, [0, 1], [16, -10]);
 
   const words = PROFILE.aboutSummary.split(' ');
 
   return (
     <section
+      ref={sectionRef}
       id="about"
       className="relative px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
       style={{ backgroundColor: 'var(--bg-primary)' }}
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-14"
+        >
           <h2 className="backdrop-heading mx-auto text-center text-[4rem] leading-[0.84] sm:text-[7rem] md:text-[9.25rem]">
             ABOUT ME
           </h2>
-        </div>
+        </motion.div>
 
         {/* Clean Reference-Matched Spread: Dark Identity Card Left + Editorial Bio & White CTA Right */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="about-id-hang lg:col-span-4">
+          <motion.div
+            className="about-id-hang origin-top lg:col-span-4"
+            style={{
+              rotate: prefersReducedMotion ? 0 : badgeRotate,
+              y: prefersReducedMotion ? 0 : badgeY,
+            }}
+          >
             <div aria-hidden="true" className="about-chain-pin" />
             <div aria-hidden="true" className="about-ball-chain" />
             <div aria-hidden="true" className="about-split-ring" />
@@ -110,7 +130,7 @@ export function AboutSection() {
                 <span>CLASS &apos;28</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           <div className="flex flex-col items-start gap-8 lg:col-span-8">
             <p

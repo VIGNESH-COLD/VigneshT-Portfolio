@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ARSENAL_COLUMNS } from '../data/portfolio';
 import { LeetCodeDashboard } from './LeetCodeDashboard';
@@ -35,14 +36,20 @@ export function SkillsSection() {
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          <div className="text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center"
+          >
             <h2
               className="font-display-kanit text-3xl font-black uppercase tracking-[0.04em] sm:text-5xl"
               style={{ color: 'var(--text-primary)' }}
             >
               TECH STACK
             </h2>
-          </div>
+          </motion.div>
 
           <button
             type="button"
@@ -63,8 +70,13 @@ export function SkillsSection() {
           {ARSENAL_COLUMNS.map((col, idx) => {
             const isHighlighted = highlightedIdx === idx;
             return (
-              <div
+              <motion.div
                 key={col.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -4 }}
                 onMouseEnter={() => setHighlightedIdx(idx)}
                 onMouseLeave={() => setHighlightedIdx(null)}
                 className="flex flex-col items-center rounded-[24px] border p-6 text-center transition-colors"
@@ -84,7 +96,7 @@ export function SkillsSection() {
                   {col.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border px-3.5 py-1.5 font-mono-tech text-xs font-medium leading-tight"
+                      className="rounded-full border px-3.5 py-1.5 font-mono-tech text-xs font-medium leading-tight transition-transform duration-150 hover:-translate-y-0.5"
                       style={{
                         borderColor: 'var(--border-strong)',
                         color: 'var(--text-primary)',
@@ -94,7 +106,7 @@ export function SkillsSection() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             );
           })}
         </div>
