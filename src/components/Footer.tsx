@@ -14,7 +14,10 @@ export function Footer() {
           &copy; {new Date().getFullYear()} {PROFILE.firstName} {PROFILE.lastName}
         </p>
 
-        <div className="flex flex-wrap items-center gap-5" style={{ color: 'var(--text-muted)' }}>
+        <div
+          className="flex flex-wrap items-center gap-5 pr-16 sm:pr-20"
+          style={{ color: 'var(--text-muted)' }}
+        >
           <a
             href={PROFILE.resumeUrl}
             download={PROFILE.resumeFilename}
