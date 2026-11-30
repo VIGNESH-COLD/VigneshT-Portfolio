@@ -11,6 +11,7 @@ export interface ProjectItem {
   image: string;
   imageAlt: string;
   linkNote: string;
+  liveUrl?: string;
 }
 
 export interface ArsenalColumn {
@@ -155,7 +156,8 @@ export const PROJECTS: ProjectItem[] = [
     image: '/assets/projects/scrucheck-ai.png',
     imageAlt:
       'ScruCheck-AI interface preview showing Q1–Q6 scrutiny matrix and Hybrid RAG verification pipeline',
-    linkNote: 'Research software (Copyright Diary No. SW-30722/2025-CO) — walkthrough available upon request',
+    linkNote: 'Research software (Copyright Diary No. SW-30722/2025-CO) — live demo available',
+    liveUrl: 'https://scru-check-ai.pages.dev/',
   },
   {
     index: '02',

@@ -251,21 +251,37 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
                   {selectedProject.linkNote}
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeDialog();
-                    onRequestWalkthrough(selectedProject.title);
-                  }}
-                  className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-tech text-xs font-bold uppercase tracking-[0.1em] transition-opacity hover:opacity-90"
-                  style={{
-                    backgroundColor: 'var(--cta-solid-bg)',
-                    color: 'var(--cta-solid-ink)',
-                  }}
-                >
-                  <Mail className="h-3.5 w-3.5" />
-                  Request Walkthrough
-                </button>
+                {selectedProject.liveUrl ? (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-tech text-xs font-bold uppercase tracking-[0.1em] transition-opacity hover:opacity-90"
+                    style={{
+                      backgroundColor: 'var(--cta-solid-bg)',
+                      color: 'var(--cta-solid-ink)',
+                    }}
+                  >
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    Live Demo
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeDialog();
+                      onRequestWalkthrough(selectedProject.title);
+                    }}
+                    className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-tech text-xs font-bold uppercase tracking-[0.1em] transition-opacity hover:opacity-90"
+                    style={{
+                      backgroundColor: 'var(--cta-solid-bg)',
+                      color: 'var(--cta-solid-ink)',
+                    }}
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Request Walkthrough
+                  </button>
+                )}
               </div>
             </motion.div>
           </motion.div>
