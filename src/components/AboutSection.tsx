@@ -43,72 +43,79 @@ export function AboutSection() {
 
         {/* Clean Reference-Matched Spread: Dark Identity Card Left + Editorial Bio & White CTA Right */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div
-            className="min-h-[32rem] rounded-[28px] border p-7 sm:p-8 lg:col-span-4"
-            style={{
-              backgroundColor: 'var(--bg-hero)',
-              borderColor: 'var(--border-subtle)',
-            }}
-          >
-            <div className="flex flex-col items-center text-center">
-              <img
-                src={PROFILE.portraitSrc}
-                alt={PROFILE.portraitAlt}
-                className="h-32 w-32 rounded-full object-cover object-top"
-                style={{ backgroundColor: '#1B1D26' }}
-              />
-
-              <h3
-                className="mt-5 font-display-kanit text-xl font-black uppercase tracking-[0.08em]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                {PROFILE.name}
-              </h3>
-              <p
-                className="mt-1 font-mono-tech text-[11px] uppercase tracking-[0.2em]"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                AI &amp; SOFTWARE DEV
-              </p>
-            </div>
-
-            <dl
-              className="mt-7 space-y-3 border-t pt-5 font-mono-tech text-xs"
-              style={{ borderColor: 'var(--border-subtle)' }}
-            >
-              <div className="flex items-center justify-between gap-4">
-                <dt style={{ color: 'var(--text-muted)' }}>BASE</dt>
-                <dd className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  CHENNAI
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <dt style={{ color: 'var(--text-muted)' }}>CGPA</dt>
-                <dd className="font-semibold tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                  8.52 / 10
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <dt style={{ color: 'var(--text-muted)' }}>STATUS</dt>
-                <dd
-                  className="inline-flex items-center gap-1.5 font-semibold"
-                  style={{ color: 'var(--status-ok)' }}
+          <div className="about-id-hang lg:col-span-4">
+            <div aria-hidden="true" className="about-chain-pin" />
+            <div aria-hidden="true" className="about-ball-chain" />
+            <div aria-hidden="true" className="about-split-ring" />
+            <div aria-hidden="true" className="about-bulldog-clip" />
+            <div className="about-id-pass">
+              <div aria-hidden="true" className="about-badge-slot" />
+              <div className="flex flex-col items-center text-center">
+                <img
+                  src={PROFILE.heroCutoutSrc}
+                  alt={PROFILE.portraitAlt}
+                  className="about-avatar-light h-28 w-28 rounded-full border object-cover object-top"
+                />
+                <h3
+                  className="mt-4 font-display-kanit text-xl font-black uppercase tracking-[0.08em]"
+                  style={{ color: 'var(--text-primary)' }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: 'var(--status-ok)' }}
-                  />
-                  CSE STUDENT
-                </dd>
+                  {PROFILE.name}
+                </h3>
+                <p
+                  className="mt-1 font-mono-tech text-[11px] uppercase tracking-[0.2em]"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  AI &amp; SOFTWARE DEV
+                </p>
               </div>
-            </dl>
+
+              <dl
+                className="mt-6 space-y-3 border-t pt-5 font-mono-tech text-xs"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <dt style={{ color: 'var(--text-muted)' }}>BASE</dt>
+                  <dd className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    CHENNAI
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt style={{ color: 'var(--text-muted)' }}>CGPA</dt>
+                  <dd className="font-semibold tabular-nums" style={{ color: 'var(--text-primary)' }}>
+                    8.52 / 10
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt style={{ color: 'var(--text-muted)' }}>STATUS</dt>
+                  <dd
+                    className="inline-flex items-center gap-1.5 font-semibold"
+                    style={{ color: 'var(--status-ok)' }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: 'var(--status-ok)' }}
+                    />
+                    CSE STUDENT
+                  </dd>
+                </div>
+              </dl>
+
+              <div
+                className="mt-5 flex items-center justify-between border-t pt-3.5 font-mono-tech text-[10px] uppercase tracking-[0.14em]"
+                style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+              >
+                <span>RIT CHENNAI</span>
+                <span>CLASS &apos;28</span>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-col items-start gap-8 lg:col-span-8">
             <p
               ref={paragraphRef}
-              className="text-xl font-medium leading-relaxed sm:text-2xl lg:text-[1.7rem] lg:leading-[1.45]"
+              className="font-hero-display text-xl font-medium leading-relaxed sm:text-2xl lg:text-[1.7rem] lg:leading-[1.45]"
               style={{ color: 'var(--text-primary)' }}
             >
               {prefersReducedMotion

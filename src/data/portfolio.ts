@@ -34,6 +34,7 @@ export interface CertificationItem {
   issuer: string;
   year: string;
   distinction?: string;
+  imageSrc?: string;
 }
 
 export const PROFILE = {
@@ -245,17 +246,20 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: 'Design and Analysis of Algorithms',
     issuer: 'NPTEL',
     year: '2026',
+    imageSrc: '/assets/certificates/nptel-daa.png',
   },
   {
     title: 'Python for Data Science',
     issuer: 'NPTEL',
     year: '2025',
+    imageSrc: '/assets/certificates/nptel-python-ds.png',
   },
   {
     title: 'Post Graduate Diploma in Computer Applications',
     issuer: 'CSE',
     year: 'Aug 2024',
     distinction: 'Distinction',
+    imageSrc: '/assets/certificates/pgdca-cse.jpg',
   },
 ];
 

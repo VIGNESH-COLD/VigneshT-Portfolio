@@ -52,40 +52,54 @@ export function CredentialsSection() {
               }}
               aria-label={`View credential details for ${cert.title}`}
             >
-              {/* Rendered Document Plate Thumbnail */}
+              {/* Rendered Document Plate or Uploaded Certificate Image */}
               <div
-                className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-2xl border bg-[#f8fafc] p-5 text-[#0f172a]"
+                className={`relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-2xl border bg-[#f8fafc] text-[#0f172a] ${
+                  cert.imageSrc ? '' : 'p-5'
+                }`}
                 style={{ borderColor: 'rgba(15, 23, 42, 0.14)' }}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#1d4ed8]">
-                    {cert.issuer}
-                  </span>
-                  <span className="rounded-full bg-[#e2e8f0] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#0f172a] tabular-nums">
-                    {cert.year}
-                  </span>
-                </div>
+                {cert.imageSrc ? (
+                  <img
+                    src={cert.imageSrc}
+                    alt={`${cert.title} certificate`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain p-1.5"
+                  />
+                ) : (
+                  <>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#1d4ed8]">
+                        {cert.issuer}
+                      </span>
+                      <span className="rounded-full bg-[#e2e8f0] px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#0f172a] tabular-nums">
+                        {cert.year}
+                      </span>
+                    </div>
 
-                <div className="my-auto py-2">
-                  <p className="font-mono-tech text-[9px] uppercase tracking-[0.16em] text-[#475569]">
-                    CERTIFICATE OF COMPLETION
-                  </p>
-                  <p className="mt-1 font-display-kanit text-lg font-extrabold leading-tight uppercase text-[#0c0c0c]">
-                    {cert.title}
-                  </p>
-                </div>
+                    <div className="my-auto py-2">
+                      <p className="font-mono-tech text-[9px] uppercase tracking-[0.16em] text-[#475569]">
+                        CERTIFICATE OF COMPLETION
+                      </p>
+                      <p className="mt-1 font-display-kanit text-lg font-extrabold leading-tight uppercase text-[#0c0c0c]">
+                        {cert.title}
+                      </p>
+                    </div>
 
-                <div className="flex items-center justify-between border-t border-[#cbd5e1] pt-2.5">
-                  <div>
-                    <p className="font-mono-tech text-[9px] uppercase tracking-[0.14em] text-[#475569]">
-                      AWARDED TO
-                    </p>
-                    <p className="text-xs font-bold uppercase tracking-wide text-[#0f172a]">
-                      {PROFILE.name}
-                    </p>
-                  </div>
-                  <Award aria-hidden="true" className="h-6 w-6 text-[#1d4ed8]" />
-                </div>
+                    <div className="flex items-center justify-between border-t border-[#cbd5e1] pt-2.5">
+                      <div>
+                        <p className="font-mono-tech text-[9px] uppercase tracking-[0.14em] text-[#475569]">
+                          AWARDED TO
+                        </p>
+                        <p className="text-xs font-bold uppercase tracking-wide text-[#0f172a]">
+                          {PROFILE.name}
+                        </p>
+                      </div>
+                      <Award aria-hidden="true" className="h-6 w-6 text-[#1d4ed8]" />
+                    </div>
+                  </>
+                )}
 
                 {/* Hover Blur + Frosted Pill matching 00:38/00:40 */}
                 <span
@@ -143,7 +157,9 @@ export function CredentialsSection() {
               exit={{ scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-[24px] border p-6 sm:p-8"
+              className={`w-full rounded-[24px] border p-6 sm:p-8 ${
+                activeCert.imageSrc ? 'max-w-3xl' : 'max-w-xl'
+              }`}
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
@@ -179,20 +195,36 @@ export function CredentialsSection() {
                 </button>
               </div>
 
-              <div className="rounded-2xl border bg-[#f8fafc] p-6 text-[#0f172a]" style={{ borderColor: 'rgba(15,23,42,0.14)' }}>
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#475569]">
-                  OFFICIAL RESUME CREDENTIAL
-                </p>
-                <p className="mt-2 font-display-kanit text-xl font-black uppercase text-[#0c0c0c]">
-                  {PROFILE.name}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#334155]">
-                  Completed <strong>{activeCert.title}</strong> ({activeCert.issuer},{' '}
-                  {activeCert.year}
-                  {activeCert.distinction ? ` — ${activeCert.distinction}` : ''}). Original paper
-                  or digital certificates are available upon request.
-                </p>
-              </div>
+              {activeCert.imageSrc ? (
+                <div
+                  className="overflow-hidden rounded-2xl border bg-[#f8fafc] p-2"
+                  style={{ borderColor: 'rgba(15,23,42,0.14)' }}
+                >
+                  <img
+                    src={activeCert.imageSrc}
+                    alt={`${activeCert.title} certificate`}
+                    className="max-h-[70vh] w-full rounded-xl object-contain"
+                  />
+                </div>
+              ) : (
+                <div
+                  className="rounded-2xl border bg-[#f8fafc] p-6 text-[#0f172a]"
+                  style={{ borderColor: 'rgba(15,23,42,0.14)' }}
+                >
+                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#475569]">
+                    OFFICIAL RESUME CREDENTIAL
+                  </p>
+                  <p className="mt-2 font-display-kanit text-xl font-black uppercase text-[#0c0c0c]">
+                    {PROFILE.name}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#334155]">
+                    Completed <strong>{activeCert.title}</strong> ({activeCert.issuer},{' '}
+                    {activeCert.year}
+                    {activeCert.distinction ? ` — ${activeCert.distinction}` : ''}). Original paper
+                    or digital certificates are available upon request.
+                  </p>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}
