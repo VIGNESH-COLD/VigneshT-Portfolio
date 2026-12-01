@@ -203,116 +203,110 @@ export function LeetCodeDashboard() {
   }, [syncHeatmap]);
 
   return (
-    <div
-      id="problem-solving"
-      className="scroll-mt-24 rounded-[26px] border p-6 sm:p-8"
-      style={{
-        backgroundColor: 'var(--bg-surface)',
-        borderColor: 'var(--border-subtle)',
-      }}
-    >
-      {/* Minimal Header: Problem Solving · LeetCode · Live Sync */}
-      <div
-        className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b pb-4"
-        style={{ borderColor: 'var(--border-subtle)' }}
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 rounded-full"
-            style={{ backgroundColor: 'var(--status-ok)' }}
-          />
-          <h3
-            className="font-mono-tech text-xs font-semibold uppercase tracking-[0.18em]"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            PROBLEM SOLVING · LEETCODE
-          </h3>
-          <a
-            href={`https://leetcode.com/u/${encodeURIComponent(live.username)}/`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 font-mono-tech text-xs hover:underline"
-            style={{ color: 'var(--accent-primary-text)' }}
-          >
-            @{live.username}
-            <ExternalLink className="h-3 w-3" />
-          </a>
-        </div>
+    <div id="problem-solving" className="lc-card scroll-mt-24 p-6 sm:p-8">
+          <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-center">
+            <div className="lc-monolith flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: 'var(--status-ok)' }}
+                  />
+                  <h3
+                    className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.18em]"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    LEETCODE
+                  </h3>
+                </div>
+                <p
+                  className="mt-2 font-display-kanit text-5xl font-black leading-none tabular-nums"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {live.totalSolved}
+                </p>
+                <p className="mt-1 font-mono-tech text-[11px] uppercase tracking-[0.12em]" style={{ color: 'var(--text-secondary)' }}>
+                  PROBLEMS SOLVED
+                </p>
+              </div>
 
-        <div className="flex flex-wrap items-center gap-4 font-mono-tech text-xs">
-          <span style={{ color: 'var(--text-secondary)' }}>
-            Solved: <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>{live.totalSolved}</strong>
-          </span>
-        </div>
-      </div>
+              <div className="space-y-1.5 border-t pt-3 font-mono-tech text-xs" style={{ borderColor: 'var(--border-subtle)' }}>
+                <div className="flex justify-between">
+                  <span style={{ color: 'var(--text-muted)' }}>Past year</span>
+                  <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>{live.yearSubmissions}</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span style={{ color: 'var(--text-muted)' }}>Active days</span>
+                  <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>{live.activeDays}</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span style={{ color: 'var(--text-muted)' }}>Max streak</span>
+                  <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>{live.maxStreak}</strong>
+                </div>
+                <a
+                  href={`https://leetcode.com/u/${encodeURIComponent(live.username)}/`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 text-xs hover:underline"
+                  style={{ color: 'var(--accent-primary-text)' }}
+                >
+                  @{live.username}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </div>
 
-      {/* Heatmap Summary Line */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
-        <div className="flex flex-wrap items-center gap-5">
-          <span style={{ color: 'var(--text-primary)' }}>
-            <strong className="tabular-nums">{live.yearSubmissions}</strong>{' '}
-            <span style={{ color: 'var(--text-muted)' }}>submissions in the past year</span>
-          </span>
-          <span className="tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-            Total active days: <strong style={{ color: 'var(--text-primary)' }}>{live.activeDays}</strong>
-          </span>
-          <span className="tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-            All-time max streak: <strong style={{ color: 'var(--text-primary)' }}>{live.maxStreak}</strong>
-          </span>
-        </div>
+            <div className="overflow-x-auto pb-1">
+              <div
+                className="lc-grid"
+                role="img"
+                aria-label="12-month LeetCode submission calendar heatmap"
+              >
+                {live.months.map((month) => (
+                  <div key={month.key} className="flex flex-col items-center gap-2">
+                    <div className="flex gap-[3px]">
+                      {month.weeks.map((week, wIdx) => (
+                        <div key={wIdx} className="flex flex-col gap-[4px]">
+                          {week.map((cell, dIdx) => {
+                            if (!cell) {
+                              return <span key={dIdx} className="h-[11px] w-[11px]" />;
+                            }
+                            const bg =
+                              cell.level === 0
+                                ? 'rgba(148, 163, 184, 0.2)'
+                                : cell.level === 1
+                                ? '#0e6027'
+                                : cell.level === 2
+                                ? '#19873c'
+                                : cell.level === 3
+                                ? '#1fd05a'
+                                : '#39ef78';
 
-      </div>
-
-      {/* Full-Width 12-Month Calendar Heatmap */}
-      <div className="overflow-x-auto pb-1">
-        <div
-          className="flex min-w-max items-start justify-between gap-2.5 sm:gap-3"
-          role="img"
-          aria-label="12-month LeetCode submission calendar heatmap"
-        >
-          {live.months.map((month) => (
-            <div key={month.key} className="flex flex-col items-center gap-2">
-              <div className="flex gap-[3px]">
-                {month.weeks.map((week, wIdx) => (
-                  <div key={wIdx} className="flex flex-col gap-[3px]">
-                    {week.map((cell, dIdx) => {
-                      if (!cell) {
-                        return <span key={dIdx} className="h-[11px] w-[11px]" />;
-                      }
-                      const bg =
-                        cell.level === 0
-                          ? 'rgba(148, 163, 184, 0.2)'
-                          : cell.level === 1
-                          ? '#0e6027'
-                          : cell.level === 2
-                          ? '#19873c'
-                          : cell.level === 3
-                          ? '#1fd05a'
-                          : '#39ef78';
-
-                      return (
-                        <span
-                          key={cell.dateKey}
-                          title={`${cell.label}: ${cell.count} submission${cell.count === 1 ? '' : 's'}`}
-                          className="h-[11px] w-[11px] rounded-[2.5px]"
-                          style={{ backgroundColor: bg }}
-                        />
-                      );
-                    })}
+                            return (
+                              <span
+                                key={cell.dateKey}
+                                data-level={cell.level}
+                                title={`${cell.label}: ${cell.count} submission${cell.count === 1 ? '' : 's'}`}
+                                className="lc-voxel"
+                                style={{ backgroundColor: bg }}
+                              />
+                            );
+                          })}
+                        </div>
+                      ))}
+                    </div>
+                    <span
+                      className="font-mono-tech text-[11px]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {month.label}
+                    </span>
                   </div>
                 ))}
               </div>
-              <span
-                className="font-mono-tech text-[11px]"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                {month.label}
-              </span>
             </div>
-          ))}
+          </div>
         </div>
-      </div>
-    </div>
   );
 }

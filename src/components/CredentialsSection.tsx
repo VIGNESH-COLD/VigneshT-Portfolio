@@ -30,10 +30,7 @@ export function CredentialsSection() {
           className="mb-14 flex flex-col items-center text-center"
         >
           <div className="relative inline-block">
-            <h2
-              className="font-display-kanit text-[2.5rem] font-black uppercase leading-[0.88] tracking-[-0.02em] sm:text-[4.5rem] md:text-[5.5rem]"
-              style={{ color: 'var(--text-primary)' }}
-            >
+            <h2 className="cert-h2-plaque text-[2.1rem] sm:text-[3.8rem] md:text-[4.6rem]">
               CERTIFICATIONS
             </h2>
           </div>

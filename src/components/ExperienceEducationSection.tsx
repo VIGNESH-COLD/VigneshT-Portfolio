@@ -67,12 +67,14 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
 
         <p className="text-sm font-semibold sm:text-base">{entry.organization}</p>
 
-        <p
-          className="max-w-[64ch] text-sm leading-relaxed sm:text-base"
-          style={{ color: 'var(--inverted-secondary)' }}
-        >
-          {entry.description}
-        </p>
+        {entry.description && (
+          <p
+            className="max-w-[64ch] text-sm leading-relaxed sm:text-base"
+            style={{ color: 'var(--inverted-secondary)' }}
+          >
+            {entry.description}
+          </p>
+        )}
       </motion.div>
     </article>
   );

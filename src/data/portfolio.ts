@@ -27,7 +27,7 @@ export interface TimelineEntry {
   organization: string;
   periodOrBadge: string;
   metric: string;
-  description: string;
+  description?: string;
 }
 
 export interface CertificationItem {
@@ -39,7 +39,7 @@ export interface CertificationItem {
 }
 
 export const PROFILE = {
-  brand: 'VIGNESH.',
+  brand: 'VIGNESH T',
   firstName: 'VIGNESH',
   lastName: 'T',
   name: 'Vignesh T',
@@ -211,8 +211,6 @@ export const EXPERIENCE_AND_EDUCATION: TimelineEntry[] = [
     organization: 'Centre for Artificial Intelligence, Rajalakshmi Institute of Technology',
     periodOrBadge: 'Copyright Diary No: SW-30722/2025-CO',
     metric: 'ScruCheck-AI',
-    description:
-      'Worked on ScruCheck-AI, an AI-based scrutiny checker for question papers using Hybrid RAG and multi-LLM orchestration, reducing faculty review time by 96%. Copyright work filed under Diary Number SW-30722/2025-CO.',
   },
   {
     index: '02',
@@ -221,8 +219,6 @@ export const EXPERIENCE_AND_EDUCATION: TimelineEntry[] = [
     organization: 'Rajalakshmi Institute of Technology, Chennai',
     periodOrBadge: '2024–2028',
     metric: 'CGPA: 8.52/10',
-    description:
-      'Undergraduate engineering coursework spanning Data Structures & Algorithms, Object-Oriented Programming, Database Systems, and applied AI engineering.',
   },
   {
     index: '03',
@@ -231,8 +227,6 @@ export const EXPERIENCE_AND_EDUCATION: TimelineEntry[] = [
     organization: 'Sir Ramaswami Mudaliar Higher Secondary School',
     periodOrBadge: '2023–2024',
     metric: '90.83%',
-    description:
-      'Completed Higher Secondary education at Sir Ramaswami Mudaliar Higher Secondary School with an aggregate score of 90.83%.',
   },
   {
     index: '04',
@@ -241,7 +235,6 @@ export const EXPERIENCE_AND_EDUCATION: TimelineEntry[] = [
     organization: 'Sir Ramaswami Mudaliar Higher Secondary School',
     periodOrBadge: '2021–2022',
     metric: '90.22%',
-    description: 'Completed secondary education with consistent academic performance.',
   },
 ];
 

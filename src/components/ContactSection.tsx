@@ -64,7 +64,7 @@ export function ContactSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mb-14 flex flex-col items-center text-center"
         >
-          <h2 className="backdrop-heading text-[3.5rem] leading-[0.84] sm:text-[6rem] md:text-[8.5rem]">
+          <h2 className="section-plaque-h2 text-[2.4rem] sm:text-[4.2rem] md:text-[5.2rem]">
             GET IN TOUCH
           </h2>
         </motion.div>

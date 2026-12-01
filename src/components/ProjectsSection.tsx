@@ -32,7 +32,7 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mb-14 flex flex-col items-center text-center"
         >
-          <h2 className="backdrop-heading text-[3.75rem] leading-[0.84] sm:text-[6.5rem] md:text-[8.75rem]">
+          <h2 className="section-plaque-h2 text-[2.5rem] sm:text-[4.5rem] md:text-[5.5rem]">
             PROJECTS
           </h2>
         </motion.div>
