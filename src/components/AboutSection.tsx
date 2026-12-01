@@ -50,7 +50,7 @@ export function AboutSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mb-14"
         >
-          <h2 className="backdrop-heading mx-auto text-center text-[4rem] leading-[0.84] sm:text-[7rem] md:text-[9.25rem]">
+          <h2 className="backdrop-heading mx-auto text-center text-[clamp(2.6rem,11vw,9.25rem)] leading-[0.84]">
             ABOUT ME
           </h2>
         </motion.div>
@@ -58,7 +58,7 @@ export function AboutSection() {
         {/* Clean Reference-Matched Spread: Dark Identity Card Left + Editorial Bio & White CTA Right */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <motion.div
-            className="about-id-hang origin-top lg:col-span-4"
+            className="about-id-hang mx-auto w-full max-w-[360px] origin-top lg:col-span-4 lg:max-w-none"
             style={{
               rotate: prefersReducedMotion ? 0 : badgeRotate,
               y: prefersReducedMotion ? 0 : badgeY,

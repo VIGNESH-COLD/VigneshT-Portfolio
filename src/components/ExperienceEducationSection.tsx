@@ -16,7 +16,7 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
     <article
       ref={rowRef}
       id={isFirstEducation ? 'education' : undefined}
-      className="relative scroll-mt-24 grid items-baseline gap-6 py-10 sm:py-12 md:grid-cols-12 md:gap-10"
+      className="relative scroll-mt-24 grid items-baseline gap-4 py-8 sm:gap-6 sm:py-12 md:grid-cols-12 md:gap-10"
     >
       {/* Subtle base divider track */}
       <div
@@ -41,7 +41,7 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="md:col-span-3"
       >
-        <span className="font-display-kanit text-6xl font-black leading-none tabular-nums sm:text-7xl">
+        <span className="font-display-kanit text-4xl font-black leading-none tabular-nums sm:text-6xl lg:text-7xl">
           {entry.index}
         </span>
       </motion.div>
@@ -99,7 +99,7 @@ export function ExperienceEducationSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mb-14 text-center sm:mb-16"
         >
-          <h2 className="font-display-kanit text-[2.75rem] font-black uppercase leading-[0.88] tracking-[-0.025em] sm:text-[5rem] lg:text-[6.25rem]">
+          <h2 className="font-display-kanit text-[clamp(2rem,8.2vw,6.25rem)] font-black uppercase leading-[0.88] tracking-[-0.025em]">
             EXPERIENCE &amp; EDUCATION
           </h2>
         </motion.div>

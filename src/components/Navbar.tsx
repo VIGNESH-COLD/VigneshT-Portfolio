@@ -40,7 +40,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
       {/* Centered Capsule matching shubhamrdg.me */}
       <nav
         aria-label="Primary Navigation"
-        className="pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-3 rounded-full border py-1.5 pr-1.5 pl-4 backdrop-blur-md transition-colors sm:gap-5 md:gap-8 md:pl-6"
+        className="pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-2.5 rounded-full border py-1.5 pr-1.5 pl-4 backdrop-blur-md transition-colors sm:gap-4 md:gap-4 md:pl-5 lg:gap-8 lg:pl-6"
         style={{
           backgroundColor: 'var(--bg-nav)',
           borderColor: 'var(--border-subtle)',
@@ -79,7 +79,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                 onMouseEnter={() => setHoveredId(item.id)}
                 onFocus={() => setHoveredId(item.id)}
                 onBlur={() => setHoveredId(null)}
-                className="relative rounded-full px-3 py-1.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] transition-colors"
+                className="relative rounded-full px-2.5 py-1.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] transition-colors lg:px-3"
                 style={{
                   color: isActive || isHovered ? 'var(--text-primary)' : 'var(--text-secondary)',
                 }}
@@ -175,13 +175,13 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
               borderColor: 'var(--border-strong)',
             }}
           >
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
               {COMPACT_NAV.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className="rounded-xl border px-3 py-2.5 text-left font-mono-tech text-[11px] uppercase tracking-[0.12em]"
+                  className="rounded-xl border px-3 py-2.5 text-left font-mono-tech text-[11px] uppercase tracking-[0.1em]"
                   style={{
                     backgroundColor: 'var(--bg-primary)',
                     borderColor: 'var(--border-subtle)',

@@ -26,14 +26,14 @@ export function HeroSection() {
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="mx-auto grid min-h-[100dvh] max-w-[1440px] items-end gap-12 px-6 pt-24 sm:px-10 sm:pt-28 lg:grid-cols-[minmax(0,620px)_minmax(0,1fr)] lg:gap-8 lg:px-16 lg:pt-20 min-[1400px]:px-24">
+      <div className="mx-auto grid min-h-[100dvh] max-w-[1440px] items-end gap-10 px-4 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[minmax(0,620px)_minmax(0,1fr)] lg:gap-8 lg:px-16 lg:pt-20 min-[1400px]:px-24">
         {/* Left: Space Grotesk headline, concise sentences & 3D slab CTAs */}
-        <div className="relative z-10 flex flex-col justify-center self-center pb-2 lg:py-16">
+        <div className="relative z-10 flex max-w-[660px] flex-col justify-center self-center pb-2 lg:max-w-none lg:py-16">
           <motion.h1
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-h1-space text-[clamp(2.4rem,4.15vw,3.7rem)]"
+            className="hero-h1-space text-[clamp(2rem,4.15vw,3.7rem)]"
           >
             "Learning, Building,
             <br />
@@ -44,7 +44,7 @@ export function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-bio-aligned mt-6 text-base leading-[1.65] sm:text-lg"
+            className="hero-bio-aligned mt-5 text-[15px] leading-[1.65] sm:mt-6 sm:text-lg"
           >
             I'm Vignesh, a Computer Science student who enjoys coding, exploring AI, and building practical solutions to real-world problems. Always learning, experimenting, and creating something new.
           </motion.p>
@@ -53,7 +53,7 @@ export function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-4"
           >
             <a
               href="#projects"
@@ -61,7 +61,7 @@ export function HeroSection() {
                 e.preventDefault();
                 scrollToSection('projects');
               }}
-              className="hero-cta-slab hero-cta-primary inline-flex items-center gap-2 px-7 py-3.5 font-mono-tech text-xs font-bold uppercase tracking-[0.14em]"
+              className="hero-cta-slab hero-cta-primary inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 font-mono-tech text-xs font-bold uppercase tracking-[0.14em] min-[420px]:w-auto sm:px-7"
             >
               See my projects
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -69,7 +69,7 @@ export function HeroSection() {
             <a
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeFilename}
-              className="hero-cta-slab hero-cta-secondary inline-flex items-center gap-2 px-7 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em]"
+              className="hero-cta-slab hero-cta-secondary inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] min-[420px]:w-auto sm:px-7"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Download résumé

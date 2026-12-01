@@ -227,10 +227,16 @@
 .hero-bio-aligned {
   width: 100%;
   max-width: 100%;
-  text-align: justify;
-  text-align-last: left;
+  text-align: left;
   text-wrap: pretty;
   color: var(--hero-muted);
+}
+
+@media (min-width: 640px) {
+  .hero-bio-aligned {
+    text-align: justify;
+    text-align-last: left;
+  }
 }
 
 .font-hero-body {
@@ -239,13 +245,19 @@
 
 .hero-arch-stage {
   width: 100%;
-  max-width: 380px;
+  max-width: 320px;
   aspect-ratio: 560 / 710;
+}
+
+@media (min-width: 400px) {
+  .hero-arch-stage {
+    max-width: 370px;
+  }
 }
 
 @media (min-width: 640px) {
   .hero-arch-stage {
-    max-width: 440px;
+    max-width: 430px;
   }
 }
 
@@ -500,7 +512,7 @@
     -20px 28px 36px rgba(0, 0, 0, 0.5);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .iso-slab {
     transform: none;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
@@ -508,6 +520,16 @@
   .iso-slab:hover,
   .iso-slab:focus-visible {
     transform: translateY(-3px);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .iso-slab {
+    transform: perspective(780px) rotateX(28deg) rotateZ(-14deg);
+  }
+  .iso-slab:hover,
+  .iso-slab:focus-visible {
+    transform: perspective(780px) rotateX(22deg) rotateZ(-10deg) translateY(-8px);
   }
 }
 
@@ -575,11 +597,13 @@
   box-shadow: 0 4.4px 0 #14853b;
 }
 
-/* 3D Tilted Plaque Section Heading */
-.section-plaque-h2 {
+/* 3D Tilted Plaque Section Headings */
+.section-plaque-h2,
+.cert-h2-plaque {
   display: inline-block;
-  padding: 14px 32px;
-  border-radius: 18px;
+  max-width: 100%;
+  padding: 10px 20px;
+  border-radius: 16px;
   font-family: "Kanit", "Public Sans", sans-serif;
   font-weight: 900;
   text-transform: uppercase;
@@ -593,34 +617,18 @@
     -3px 5px 0 color-mix(in srgb, var(--border-strong) 85%, transparent),
     -6px 10px 0 color-mix(in srgb, var(--border-subtle) 85%, transparent),
     -10px 20px 32px -12px rgba(2, 6, 23, 0.36);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.section-plaque-h2:hover {
-  transform: perspective(760px) rotateX(10deg) rotateY(-2deg) translateY(-4px);
-}
-
-/* 3D Perspective Plaque Heading for Certifications */
-.cert-h2-plaque {
-  display: inline-block;
-  padding: 14px 28px;
-  border-radius: 18px;
-  font-family: "Kanit", "Public Sans", sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.92;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  transform: perspective(760px) rotateX(16deg) rotateY(-4deg);
-  box-shadow:
-    -3px 5px 0 color-mix(in srgb, var(--border-strong) 85%, transparent),
-    -6px 10px 0 color-mix(in srgb, var(--border-subtle) 85%, transparent),
-    -10px 20px 32px -12px rgba(2, 6, 23, 0.36);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
 }
 
+@media (min-width: 640px) {
+  .section-plaque-h2,
+  .cert-h2-plaque {
+    padding: 14px 32px;
+    border-radius: 18px;
+  }
+}
+
+.section-plaque-h2:hover,
 .cert-h2-plaque:hover {
   transform: perspective(760px) rotateX(10deg) rotateY(-2deg) translateY(-4px);
 }

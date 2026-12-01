@@ -32,7 +32,7 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mb-14 flex flex-col items-center text-center"
         >
-          <h2 className="section-plaque-h2 text-[2.5rem] sm:text-[4.5rem] md:text-[5.5rem]">
+          <h2 className="section-plaque-h2 text-[clamp(1.75rem,7.2vw,5.25rem)]">
             PROJECTS
           </h2>
         </motion.div>
@@ -122,7 +122,7 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
                   alt={project.imageAlt}
                   loading="eager"
                   decoding="async"
-                  className="aspect-[16/9] max-h-[min(56dvh,520px)] w-full object-cover"
+                  className="aspect-[16/9] max-h-[260px] w-full object-cover sm:max-h-[380px] lg:max-h-[min(48dvh,500px)]"
                 />
               </button>
 

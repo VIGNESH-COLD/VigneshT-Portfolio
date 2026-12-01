@@ -30,7 +30,7 @@ export function CredentialsSection() {
           className="mb-14 flex flex-col items-center text-center"
         >
           <div className="relative inline-block">
-            <h2 className="cert-h2-plaque text-[2.1rem] sm:text-[3.8rem] md:text-[4.6rem]">
+            <h2 className="cert-h2-plaque text-[clamp(1.65rem,6.5vw,4.6rem)]">
               CERTIFICATIONS
             </h2>
           </div>
@@ -46,7 +46,7 @@ export function CredentialsSection() {
         </motion.div>
 
         {/* 3 Certificate Plates with Hover VIEW Overlay matching video 00:38–00:41 */}
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CERTIFICATIONS.map((cert, idx) => (
             <motion.button
               key={cert.title}
@@ -169,7 +169,7 @@ export function CredentialsSection() {
               exit={{ scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className={`w-full rounded-[24px] border p-6 sm:p-8 ${
+              className={`max-h-[90dvh] w-full overflow-y-auto rounded-[24px] border p-5 sm:p-8 ${
                 activeCert.imageSrc ? 'max-w-3xl' : 'max-w-xl'
               }`}
               style={{

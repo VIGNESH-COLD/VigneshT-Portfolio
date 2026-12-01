@@ -64,13 +64,13 @@ export function ContactSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mb-14 flex flex-col items-center text-center"
         >
-          <h2 className="section-plaque-h2 text-[2.4rem] sm:text-[4.2rem] md:text-[5.2rem]">
+          <h2 className="section-plaque-h2 text-[clamp(1.8rem,7vw,5.2rem)]">
             GET IN TOUCH
           </h2>
         </motion.div>
 
         <div className="mx-auto max-w-3xl">
-          <div className="grid grid-cols-1 gap-8 py-6 sm:grid-cols-2 sm:gap-10">
+          <div className="grid grid-cols-1 gap-5 py-4 sm:grid-cols-2 sm:gap-8 sm:py-6 lg:gap-10">
             {CONTACT_CHANNELS.map((ch, idx) => {
               const Icon = ch.icon;
               const slabStyle = {
