@@ -26,14 +26,14 @@ export function HeroSection() {
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="mx-auto grid min-h-[100dvh] max-w-[1440px] items-end gap-10 px-4 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[minmax(0,620px)_minmax(0,1fr)] lg:gap-8 lg:px-16 lg:pt-20 min-[1400px]:px-24">
+      <div className="mx-auto grid max-w-[1440px] items-end gap-10 px-4 pt-24 sm:px-8 sm:pt-28 lg:min-h-[100dvh] lg:grid-cols-[minmax(0,620px)_minmax(0,1fr)] lg:gap-8 lg:px-16 lg:pt-20 min-[1400px]:px-24">
         {/* Left: Space Grotesk headline, concise sentences & 3D slab CTAs */}
-        <div className="relative z-10 flex max-w-[660px] flex-col justify-center self-center pb-2 lg:max-w-none lg:py-16">
+        <div className="relative z-10 mx-auto flex max-w-[660px] flex-col justify-center self-center pb-2 text-center lg:mx-0 lg:max-w-none lg:py-16 lg:text-left">
           <motion.h1
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-h1-space text-[clamp(2rem,4.15vw,3.7rem)]"
+            className="hero-h1-space text-[clamp(2rem,4.15vw,3.7rem)] text-center lg:text-left"
           >
             "Learning, Building,
             <br />
@@ -53,7 +53,7 @@ export function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-4"
+            className="mt-7 flex flex-wrap items-center justify-center gap-3.5 sm:mt-8 sm:gap-4 lg:justify-start"
           >
             <a
               href="#projects"

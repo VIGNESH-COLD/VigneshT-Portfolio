@@ -217,7 +217,6 @@
   line-height: 1.02;
   letter-spacing: -0.025em;
   text-transform: none;
-  text-align: left;
 }
 
 .hero-h1-accent {
@@ -227,12 +226,12 @@
 .hero-bio-aligned {
   width: 100%;
   max-width: 100%;
-  text-align: left;
+  text-align: center;
   text-wrap: pretty;
   color: var(--hero-muted);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .hero-bio-aligned {
     text-align: justify;
     text-align-last: left;

@@ -132,7 +132,7 @@ export function AboutSection() {
             </div>
           </motion.div>
 
-          <div className="flex flex-col items-start gap-8 lg:col-span-8">
+          <div className="flex flex-col items-center gap-8 text-center lg:col-span-8 lg:items-start lg:text-left">
             <p
               ref={paragraphRef}
               className="font-hero-display text-xl font-medium leading-relaxed sm:text-2xl lg:text-[1.7rem] lg:leading-[1.45]"
