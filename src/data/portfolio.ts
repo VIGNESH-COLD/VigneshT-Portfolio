@@ -198,7 +198,8 @@ export const PROJECTS: ProjectItem[] = [
     image: '/assets/projects/suvai-organics.jpg',
     imageAlt:
       'Suvai Organics storefront preview displaying organic product grid and shopping bag summary',
-    linkNote: 'Source code & live demo not publicly hosted — walkthrough available upon request',
+    linkNote: 'Flask + SQLite storefront — live demo available',
+    liveUrl: 'https://suvai-organics.onrender.com/',
   },
 ];
 
