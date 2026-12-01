@@ -177,7 +177,8 @@ export const PROJECTS: ProjectItem[] = [
     image: '/assets/projects/lms-platform.png',
     imageAlt:
       'AI-Integrated Learning Management System preview showing RBAC analytics and Ollama study assistant',
-    linkNote: 'Source code & live demo not publicly hosted — walkthrough available upon request',
+    linkNote: 'Spring Boot + React LMS — live demo available',
+    liveUrl: 'https://lms-siyq.onrender.com/login',
   },
   {
     index: '03',
