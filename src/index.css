@@ -330,6 +330,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .hero-cta-slab,
   .hero-cta-slab:hover,
   .hero-cta-slab:focus-visible,
@@ -444,6 +445,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .about-id-pass,
   .about-id-hang:hover .about-id-pass {
     transition: none;
@@ -516,6 +518,7 @@
     transform: none;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
   }
+
   .iso-slab:hover,
   .iso-slab:focus-visible {
     transform: translateY(-3px);
@@ -526,6 +529,7 @@
   .iso-slab {
     transform: perspective(780px) rotateX(28deg) rotateZ(-14deg);
   }
+
   .iso-slab:hover,
   .iso-slab:focus-visible {
     transform: perspective(780px) rotateX(22deg) rotateZ(-10deg) translateY(-8px);
@@ -533,6 +537,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .iso-slab,
   .iso-slab:hover,
   .iso-slab:focus-visible {
@@ -620,6 +625,7 @@
 }
 
 @media (min-width: 640px) {
+
   .section-plaque-h2,
   .cert-h2-plaque {
     padding: 14px 32px;

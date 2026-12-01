@@ -141,19 +141,19 @@ export function AboutSection() {
               {prefersReducedMotion
                 ? PROFILE.aboutSummary
                 : words.map((word, index) => {
-                    const start = (index / words.length) * 0.88;
-                    const end = Math.min(1, start + 0.12);
-                    return (
-                      <Fragment key={`${index}-${word}`}>
-                        <HighlightWord
-                          word={word}
-                          progress={scrollYProgress}
-                          range={[start, end]}
-                        />
-                        {index < words.length - 1 ? ' ' : ''}
-                      </Fragment>
-                    );
-                  })}
+                  const start = (index / words.length) * 0.88;
+                  const end = Math.min(1, start + 0.12);
+                  return (
+                    <Fragment key={`${index}-${word}`}>
+                      <HighlightWord
+                        word={word}
+                        progress={scrollYProgress}
+                        range={[start, end]}
+                      />
+                      {index < words.length - 1 ? ' ' : ''}
+                    </Fragment>
+                  );
+                })}
             </p>
             <a
               href="#contact"
