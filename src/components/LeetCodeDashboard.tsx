@@ -141,6 +141,48 @@ const VERIFIED_BASELINE: LeetCodeHeatmapState = {
   months: buildLeetCodeYearMonths(),
 };
 
+const CACHE_KEY_PREFIX = 'vignesh-leetcode-heatmap-cache:';
+
+function getCacheKey(handle: string): string {
+  return `${CACHE_KEY_PREFIX}${handle.trim().toLowerCase()}`;
+}
+
+function loadCachedHeatmap(handle: string): LeetCodeHeatmapState | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(getCacheKey(handle));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<LeetCodeHeatmapState>;
+    if (
+      !parsed ||
+      typeof parsed.totalSolved !== 'number' ||
+      !Array.isArray(parsed.months) ||
+      parsed.months.length === 0
+    ) {
+      return null;
+    }
+    return {
+      username: typeof parsed.username === 'string' ? parsed.username : handle.trim(),
+      totalSolved: parsed.totalSolved,
+      maxStreak: typeof parsed.maxStreak === 'number' ? parsed.maxStreak : 171,
+      activeDays: typeof parsed.activeDays === 'number' ? parsed.activeDays : 268,
+      yearSubmissions: typeof parsed.yearSubmissions === 'number' ? parsed.yearSubmissions : 957,
+      months: parsed.months,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedHeatmap(handle: string, state: LeetCodeHeatmapState): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(getCacheKey(handle), JSON.stringify(state));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 async function fetchLiveLeetCodeHeatmap(handle: string): Promise<LeetCodeHeatmapState> {
   const clean = handle.trim();
   const res = await fetch(
@@ -150,7 +192,7 @@ async function fetchLiveLeetCodeHeatmap(handle: string): Promise<LeetCodeHeatmap
   if (!res.ok) throw new Error('Failed to fetch LeetCode calendar');
 
   const data = await res.json();
-  if (!data || typeof data.totalSolved !== 'number') {
+  if (!data || typeof data.totalSolved !== 'number' || !data.submissionCalendar) {
     throw new Error('Invalid LeetCode payload');
   }
 
@@ -167,14 +209,17 @@ async function fetchLiveLeetCodeHeatmap(handle: string): Promise<LeetCodeHeatmap
 
 export function LeetCodeDashboard() {
   const handle = PROFILE.leetcodeUsername || 'VIGNESH_T_07';
-  const [live, setLive] = useState<LeetCodeHeatmapState>(VERIFIED_BASELINE);
+  const [live, setLive] = useState<LeetCodeHeatmapState>(
+    () => loadCachedHeatmap(handle) ?? VERIFIED_BASELINE
+  );
 
   const syncHeatmap = useCallback(async () => {
     try {
       const next = await fetchLiveLeetCodeHeatmap(handle);
       setLive(next);
+      saveCachedHeatmap(handle, next);
     } catch {
-      // Keep verified baseline on transient network error
+      // Keep previous latest cached data (or baseline if none cached yet)
     }
   }, [handle]);
 
