@@ -15,6 +15,13 @@ interface MonthBlock {
   weeks: (DayCell | null)[][];
 }
 
+interface LeetCodeBadge {
+  id: string;
+  displayName: string;
+  icon: string;
+  creationDate: string;
+}
+
 interface LeetCodeHeatmapState {
   username: string;
   totalSolved: number;
@@ -23,6 +30,39 @@ interface LeetCodeHeatmapState {
   yearSubmissions: number;
   months: MonthBlock[];
 }
+
+const VERIFIED_BADGES: LeetCodeBadge[] = [
+  {
+    id: '10923913',
+    displayName: '200 Days Badge 2026',
+    icon: 'https://assets.leetcode.com/static_assets/others/200_1080_1080.png',
+    creationDate: '2026-10-24',
+  },
+  {
+    id: '10525773',
+    displayName: '100 Days Badge 2026',
+    icon: 'https://assets.leetcode.com/static_assets/others/100_1080_1080.png',
+    creationDate: '2026-07-16',
+  },
+  {
+    id: '9536104',
+    displayName: '50 Days Badge 2026',
+    icon: 'https://assets.leetcode.com/static_assets/others/50_1080_1080.png',
+    creationDate: '2026-02-22',
+  },
+  {
+    id: '8976671',
+    displayName: '100 Days Badge 2025',
+    icon: 'https://assets.leetcode.com/static_assets/others/lg25100.png',
+    creationDate: '2025-12-21',
+  },
+  {
+    id: '8495667',
+    displayName: '50 Days Badge 2025',
+    icon: 'https://assets.leetcode.com/static_assets/others/lg2550.png',
+    creationDate: '2025-10-25',
+  },
+];
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -183,6 +223,57 @@ function saveCachedHeatmap(handle: string, state: LeetCodeHeatmapState): void {
   }
 }
 
+const BADGES_CACHE_KEY_PREFIX = 'vignesh-leetcode-badges-cache:';
+
+function loadCachedBadges(handle: string): LeetCodeBadge[] | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(`${BADGES_CACHE_KEY_PREFIX}${handle.trim().toLowerCase()}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as LeetCodeBadge[];
+    if (!Array.isArray(parsed) || parsed.length === 0) return null;
+    return parsed.filter((b) => b && typeof b.displayName === 'string' && typeof b.icon === 'string');
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedBadges(handle: string, badges: LeetCodeBadge[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(
+      `${BADGES_CACHE_KEY_PREFIX}${handle.trim().toLowerCase()}`,
+      JSON.stringify(badges)
+    );
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+async function fetchLiveLeetCodeBadges(handle: string): Promise<LeetCodeBadge[]> {
+  const clean = handle.trim();
+  const res = await fetch(
+    `https://alfa-leetcode-api.onrender.com/${encodeURIComponent(clean)}/badges`,
+    { cache: 'no-store' }
+  );
+  if (!res.ok) throw new Error('Failed to fetch LeetCode badges');
+
+  const data = await res.json();
+  const rawList = Array.isArray(data?.badges) ? data.badges : [];
+  if (rawList.length === 0) throw new Error('No badges returned');
+
+  return rawList.map((b: Record<string, unknown>, i: number) => {
+    const iconStr = String(b.icon ?? '');
+    const icon = iconStr.startsWith('http') ? iconStr : `https://leetcode.com${iconStr}`;
+    return {
+      id: String(b.id ?? i),
+      displayName: String(b.displayName ?? b.name ?? 'LeetCode Badge'),
+      icon,
+      creationDate: String(b.creationDate ?? ''),
+    };
+  });
+}
+
 async function fetchLiveLeetCodeHeatmap(handle: string): Promise<LeetCodeHeatmapState> {
   const clean = handle.trim();
   const res = await fetch(
@@ -212,6 +303,9 @@ export function LeetCodeDashboard() {
   const [live, setLive] = useState<LeetCodeHeatmapState>(
     () => loadCachedHeatmap(handle) ?? VERIFIED_BASELINE
   );
+  const [badges, setBadges] = useState<LeetCodeBadge[]>(
+    () => loadCachedBadges(handle) ?? VERIFIED_BADGES
+  );
 
   const syncHeatmap = useCallback(async () => {
     try {
@@ -223,8 +317,19 @@ export function LeetCodeDashboard() {
     }
   }, [handle]);
 
+  const syncBadges = useCallback(async () => {
+    try {
+      const next = await fetchLiveLeetCodeBadges(handle);
+      setBadges(next);
+      saveCachedBadges(handle, next);
+    } catch {
+      // Keep cached or verified badges on transient rate limit / error
+    }
+  }, [handle]);
+
   useEffect(() => {
     void syncHeatmap();
+    void syncBadges();
 
     const onFocusOrVisible = () => {
       if (document.visibilityState === 'visible') {
@@ -352,6 +457,61 @@ export function LeetCodeDashboard() {
               </div>
             </div>
           </div>
+
+          {badges.length > 0 && (
+            <div
+              className="mt-5 border-t pt-4"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
+              <p
+                className="mb-3 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.18em]"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                EARNED BADGES · {badges.length}
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {badges.map((badge) => (
+                  <div
+                    key={badge.id}
+                    title={
+                      badge.creationDate
+                        ? `${badge.displayName} (${badge.creationDate})`
+                        : badge.displayName
+                    }
+                    className="inline-flex items-center gap-2.5 rounded-xl border px-3 py-2 transition-transform duration-150 hover:-translate-y-0.5"
+                    style={{
+                      backgroundColor: 'var(--bg-primary)',
+                      borderColor: 'var(--border-subtle)',
+                    }}
+                  >
+                    <img
+                      src={badge.icon}
+                      alt={badge.displayName}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-8 w-8 shrink-0 object-contain"
+                    />
+                    <div className="leading-tight">
+                      <p
+                        className="font-mono-tech text-[11px] font-semibold"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {badge.displayName}
+                      </p>
+                      {badge.creationDate && (
+                        <p
+                          className="font-mono-tech text-[10px]"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          {badge.creationDate}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
   );
 }
