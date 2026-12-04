@@ -89,10 +89,10 @@ export function ProjectsSection({ onRequestWalkthrough }: ProjectsSectionProps) 
                   </button>
 
                   <a
-                    href={PROFILE.githubUrl}
+                    href={project.githubUrl ?? PROFILE.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Open Vignesh GitHub profile for ${project.title}`}
+                    aria-label={`Open GitHub repository for ${project.title}`}
                     className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.1em] transition-opacity hover:opacity-90"
                     style={{
                       backgroundColor: 'var(--bg-primary)',

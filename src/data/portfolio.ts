@@ -12,6 +12,7 @@ export interface ProjectItem {
   imageAlt: string;
   linkNote: string;
   liveUrl?: string;
+  githubUrl?: string;
 }
 
 export interface ArsenalColumn {
@@ -158,6 +159,7 @@ export const PROJECTS: ProjectItem[] = [
       'ScruCheck-AI interface preview showing Q1–Q6 scrutiny matrix and Hybrid RAG verification pipeline',
     linkNote: 'Research software (Copyright Diary No. SW-30722/2025-CO) — live demo available',
     liveUrl: 'https://scru-check-ai.pages.dev/',
+    githubUrl: 'https://github.com/VIGNESH-COLD/Scru-Check-AI',
   },
   {
     index: '02',
@@ -179,6 +181,7 @@ export const PROJECTS: ProjectItem[] = [
       'AI-Integrated Learning Management System preview showing RBAC analytics and Ollama study assistant',
     linkNote: 'Spring Boot + React LMS — live demo available',
     liveUrl: 'https://lms-siyq.onrender.com/login',
+    githubUrl: 'https://github.com/VIGNESH-COLD/LMS',
   },
   {
     index: '03',
@@ -200,6 +203,7 @@ export const PROJECTS: ProjectItem[] = [
       'Suvai Organics storefront preview displaying organic product grid and shopping bag summary',
     linkNote: 'Flask + SQLite storefront — live demo available',
     liveUrl: 'https://suvai-organics.onrender.com/',
+    githubUrl: 'https://github.com/VIGNESH-COLD/Suvai-Organics',
   },
 ];
 
